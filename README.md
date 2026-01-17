@@ -2,6 +2,8 @@
 
 Small Flask app that generates a cloud-init NoCloud seed ISO (cidata) from validated inputs.
 
+![Web UI screenshot](webui-screenshot.png)
+
 ## Features
 - Parameterized cloud-init `meta-data` + `user-data`
 - Strict input validation (allow-lists)
