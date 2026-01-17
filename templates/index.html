@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Cloud-Init ISO Generator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 2rem; max-width: 900px; }
+      label { display: block; font-weight: 600; margin-top: 1rem; }
+      input, textarea { width: 100%; padding: 0.5rem; margin-top: 0.25rem; }
+      button { margin-top: 1rem; padding: 0.6rem 1rem; }
+      .note { color: #555; font-size: 0.9rem; margin-top: 0.4rem; }
+      .error { color: #b00020; margin-top: 1rem; }
+      .success { color: #0b6b2b; margin-top: 1rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Cloud-Init NoCloud Seed ISO Generator</h1>
+    <p class="note"><strong>Inputs are strictly validated</strong></p>
+    <p class="note"><b>Defaults:</b> Users <code>appadmin</code> (sudo + SSH keys) and <code>appuser</code>(regular user). Directory <code>/opt/apps</code> owned by <code>appuser</code>.</p>
+
+    <form hx-post="/generate" hx-target="#result" hx-swap="innerHTML">
+      <label for="image_name">Image name (1-64, a-z A-Z 0-9 . _ -)</label>
+      <input id="image_name" name="image_name" required />
+
+      <label for="instance_id">Instance id (1-32, a-z A-Z 0-9 _ -)</label>
+      <input id="instance_id" name="instance_id" required />
+
+      <label for="hostname">Hostname (RFC 1123 lowercase)</label>
+      <input id="hostname" name="hostname" required />
+
+      <label for="appadmin_keys">Admin User SSH public keys (one per line)</label>
+      <textarea id="appadmin_keys" name="appadmin_keys" rows="6" required></textarea>
+      <div class="note">
+        Allowed types: ssh-rsa, ssh-ed25519, ecdsa-sha2-nistp256/384/521. Max 50 keys.
+      </div>
+
+      <button type="submit">Generate Seed ISO</button>
+    </form>
+
+    <div id="result"></div>
+  </body>
+</html>
